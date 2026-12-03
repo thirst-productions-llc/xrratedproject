@@ -1,0 +1,23 @@
+name: Tidy images (one-off)
+on:
+  push:
+    paths:
+      - .github/workflows/tidy-images.yml
+permissions:
+  contents: write
+jobs:
+  tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move WebPs into images/, remove unused files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p images
+          git rm -q --ignore-unmatch images/*.jpg images/*.jpeg images/*.png
+          git mv ./*.webp images/
+          git rm -q --ignore-unmatch download-images.ps1 .github/workflows/fetch-images.yml .github/workflows/tidy-images.yml
+          ls images | wc -l
+          git commit -m "Move WebP images into images/, remove unused originals and fetch workflow"
+          git push
