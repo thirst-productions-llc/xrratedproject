@@ -8,3 +8,4 @@
 /category/*           /                       301
 /author/*             /                       301
 /wp-content/uploads/* /                       301
+/*                    /404.html               404
