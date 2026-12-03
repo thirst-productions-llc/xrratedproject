@@ -1,16 +1,24 @@
 X/R Project - static site
 =========================
 
-1. Unzip this folder.
-2. Get the images (one time, BEFORE WordPress is shut down):
-   On GitHub: Actions tab > "Fetch images from WordPress" > Run workflow.
-   It pulls the 61 image files from the live site and commits them to /images.
-   (Locally instead: powershell -ExecutionPolicy Bypass -File .\download-images.ps1)
-3. Open index.html in a browser to check everything.
-4. Deploy the whole folder (Kinsta Static Site Hosting via GitHub, or Cloudflare Pages drag-and-drop).
-   Build command: none. Publish directory: / (root).
+Plain HTML/CSS/JS. No build step, no WordPress.
 
-URLs match the old WordPress site (/, /portfolio/xrproject/, /about/, /about-the-artist/), so no redirects are needed.
+Structure
+  index.html                      Home
+  portfolio/xrproject/index.html  Gallery + lightbox
+  about/index.html                About the X/R Project
+  about-the-artist/index.html     Artist CV
+  assets/site.css, site.js        Shared styles, age gate, menu, lightbox
+  images/                         <name>.webp (lightbox, max 2400px) + <name>-thumb.webp (grid, 1040px wide)
 
-Adding a new artwork: copy one <figure class="work"> block in portfolio/xrproject/index.html,
-change the two image filenames and the title in data-title, alt and figcaption.
+URLs match the old WordPress site, so no redirects are needed.
+
+Deploy: Kinsta Static Site Hosting (or Cloudflare Pages) from this repo.
+  Build command: none. Publish directory: / (root).
+
+Adding a new artwork:
+  1. Make two WebPs from the original (ImageMagick):
+       magick in.jpg -auto-orient -strip -resize "2400x2400>" -quality 82 images/NAME.webp
+       magick in.jpg -auto-orient -strip -resize "1040x>" -quality 78 images/NAME-thumb.webp
+  2. In portfolio/xrproject/index.html, copy one <figure class="work"> block and change
+     NAME in href and src, and the title in data-title, alt and figcaption.
