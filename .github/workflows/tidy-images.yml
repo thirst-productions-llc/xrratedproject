@@ -14,8 +14,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p images
           git rm -q --ignore-unmatch images/*.jpg images/*.jpeg images/*.png
+          mkdir -p images
           git mv ./*.webp images/
           git rm -q --ignore-unmatch download-images.ps1 .github/workflows/fetch-images.yml .github/workflows/tidy-images.yml
           ls images | wc -l
